@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Precatórios Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="loginView" class="login-page">
+    <section class="login-card">
+      <div class="brand">Precatórios<span>Web</span></div>
+      <h1>Acesso ao painel</h1>
+      <p>Entre para acessar os atalhos operacionais do TJSP.</p>
+      <form id="loginForm">
+        <label>E-mail</label>
+        <input id="email" type="email" value="admin@precatorios.local" autocomplete="username" />
+        <label>Senha</label>
+        <input id="password" type="password" value="admin123" autocomplete="current-password" />
+        <button type="submit">Entrar</button>
+        <small>Login de demonstração: admin@precatorios.local / admin123</small>
+      </form>
+    </section>
+  </main>
+
+  <main id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand side-brand">Precatórios<span>Web</span></div>
+      <button class="nav active" data-target="dashboard">Dashboard</button>
+      <button class="nav" data-target="ribeirao">Município de Ribeirão Preto</button>
+      <button class="nav" data-target="arquivos">Arquivos baixados</button>
+      <button class="nav" data-target="ajuda">Ajuda</button>
+      <button id="logoutBtn" class="nav logout">Sair</button>
+    </aside>
+
+    <section class="content">
+      <section id="dashboard" class="screen active-screen">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Painel operacional</p>
+            <h1>Atalhos TJSP e organização das listas</h1>
+            <p>Use esta versão para abrir as telas corretas do TJSP, baixar os arquivos com CAPTCHA e organizar a rotina do município selecionado.</p>
+          </div>
+          <div class="status-card">
+            <span>Município ativo</span>
+            <strong>MUNICÍPIO DE RIBEIRÃO PRETO</strong>
+            <small>Código interno identificado: 515</small>
+          </div>
+        </div>
+
+        <div class="grid cards3">
+          <article class="card">
+            <h3>1. Lista de pendentes</h3>
+            <p>Abra a consulta de precatórios pendentes, selecione Ribeirão Preto, resolva o CAPTCHA e baixe o arquivo.</p>
+            <button class="primary" data-open="pendentes">Abrir pendentes TJSP</button>
+          </article>
+          <article class="card">
+            <h3>2. Valores atualizados</h3>
+            <p>Abra a consulta do total da dívida anual detalhado, selecione Ribeirão Preto, resolva o CAPTCHA e baixe o PDF.</p>
+            <button class="primary" data-open="valores">Abrir valores TJSP</button>
+          </article>
+          <article class="card">
+            <h3>3. Organizar arquivos</h3>
+            <p>Depois de baixar, registre os arquivos nesta tela para não confundir lista pendente com PDF de valores.</p>
+            <button class="secondary" data-go="arquivos">Ir para arquivos</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="ribeirao" class="screen">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Município</p>
+            <h1>Ribeirão Preto</h1>
+            <p>Use os atalhos abaixo. O site do TJSP não expõe um parâmetro confiável para já abrir com o município selecionado, então o painel abre a tela correta e deixa os dados prontos para copiar.</p>
+          </div>
+        </header>
+
+        <div class="info-strip">
+          <div><span>Entidade</span><strong>MUNICÍPIO DE RIBEIRÃO PRETO</strong></div>
+          <div><span>Código</span><strong>515</strong></div>
+          <div><span>Uso</span><strong>Pendentes + Valores</strong></div>
+        </div>
+
+        <div class="grid cards2">
+          <article class="card big-card">
+            <h2>Precatórios pendentes de pagamento</h2>
+            <ol>
+              <li>Clique em abrir TJSP.</li>
+              <li>Na tela do TJSP, selecione <b>MUNICÍPIO DE RIBEIRÃO PRETO</b>.</li>
+              <li>Resolva o CAPTCHA.</li>
+              <li>Clique para gerar/baixar o arquivo.</li>
+            </ol>
+            <div class="btn-row">
+              <button class="primary" data-open="pendentes">Abrir página de pendentes</button>
+              <button class="secondary" data-copy="MUNICÍPIO DE RIBEIRÃO PRETO">Copiar entidade</button>
+              <button class="secondary" data-copy="515">Copiar código 515</button>
+            </div>
+          </article>
+
+          <article class="card big-card">
+            <h2>Valores atualizados / dívida anual</h2>
+            <ol>
+              <li>Clique em abrir TJSP.</li>
+              <li>Na consulta do total da dívida anual, selecione <b>MUNICÍPIO DE RIBEIRÃO PRETO</b>.</li>
+              <li>Resolva o CAPTCHA.</li>
+              <li>Baixe o PDF detalhado de valores.</li>
+            </ol>
+            <div class="btn-row">
+              <button class="primary" data-open="valores">Abrir página de valores</button>
+              <button class="secondary" data-copy="MUNICÍPIO DE RIBEIRÃO PRETO">Copiar entidade</button>
+              <button class="secondary" data-copy="515">Copiar código 515</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice">
+          <strong>Observação técnica:</strong> por segurança do navegador, este painel não consegue preencher automaticamente campos dentro do site do TJSP. Para preencher e clicar sozinho seria necessário um robô/Playwright rodando fora da Vercel ou uma extensão do navegador.
+        </div>
+      </section>
+
+      <section id="arquivos" class="screen">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Controle local</p>
+            <h1>Arquivos baixados</h1>
+            <p>Registre os arquivos baixados para apresentação e organização. Esta versão estática da Vercel não processa PDF; ela apenas organiza o fluxo e atalhos.</p>
+          </div>
+        </header>
+
+        <div class="grid cards2">
+          <article class="card">
+            <h2>Lista pendente baixada</h2>
+            <input id="pendenteFile" type="file" accept=".zip,.pdf" />
+            <p id="pendenteName" class="file-name">Nenhum arquivo selecionado.</p>
+          </article>
+          <article class="card">
+            <h2>PDF de valores baixado</h2>
+            <input id="valorFile" type="file" accept=".pdf,.zip" />
+            <p id="valorName" class="file-name">Nenhum arquivo selecionado.</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <h2>Resumo da sessão</h2>
+          <div id="sessionSummary" class="summary"></div>
+          <button id="clearFiles" class="secondary">Limpar arquivos da sessão</button>
+        </div>
+      </section>
+
+      <section id="ajuda" class="screen">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Instruções</p>
+            <h1>Como usar</h1>
+          </div>
+        </header>
+        <div class="card prose">
+          <h2>Fluxo recomendado</h2>
+          <p>Primeiro baixe a lista de precatórios pendentes. Depois baixe o PDF de valores atualizados/dívida anual. Em uma versão com backend, esses dois arquivos seriam cruzados pelo Processo DEPRE.</p>
+          <h2>Por que não preenche automaticamente?</h2>
+          <p>A Vercel entrega uma página web comum. Ela não pode controlar campos dentro de outro site aberto em nova aba. Para isso, seria necessário robô local, servidor com Playwright ou extensão do navegador.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden">Copiado.</div>
+  <script src="script.js"></script>
+</body>
+</html>
